@@ -1,0 +1,589 @@
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url(assets/instrument-sans.woff2) format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  --ink: #213e32;
+  --muted: #526357;
+  --paper: #fbf3e6;
+  --line: #d5cdbb;
+  --gold: #f1daa4;
+  --pine: #45664f;
+  /* The letterhead and body grain come from the same sheet in Clarity.png. */
+  --grain: var(--paper) url(assets/stock.webp) 0 0 / 304px 66px;
+  --stock: linear-gradient(#fffcf585, #fdf7ea85), var(--grain);
+  --ivory: linear-gradient(145deg,#fffdf9e0,#fffbf2ad), var(--grain);
+  --sage: linear-gradient(130deg,#e5ecdfca,#d3dfd4b8), var(--grain);
+  --grid: linear-gradient(#627d6715 1px,transparent 1px) 0 0 / 22px 22px,
+          linear-gradient(90deg,#627d6715 1px,transparent 1px) 0 0 / 22px 22px, var(--ivory);
+  /* Light from upper left. Keep edges fine and give only the upper sheets a cast shadow. */
+  --edge: inset 1px 1px 1px #ffffffeb, inset -1px -1px 1px #82643e26;
+  --sheet: var(--edge), 0 1px 0 #cdbfa9, 1px 3px 4px #65452126, 3px 12px 26px -6px #5a41222e;
+  --well: inset 0 2px 4px #59431c1c, 0 1px 0 #fffffff0;
+  --lift: inset 0 1px 1px #ffffff70, inset 0 -1px 1px #38271440, 0 2px 0 #39270835, 1px 4px 7px #38271429;
+  --champagne: linear-gradient(158deg,#ffecc7, var(--gold) 55%,#e6c686);
+  font: 500 100%/1.5 'Instrument Sans', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--stock);
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, figure, blockquote, dl, dd { margin: 0 }
+button, a, summary { color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+button { border: 0; border-radius: 0; padding: 0; background: none; font: inherit; letter-spacing: inherit }
+a { text-decoration: none }
+summary { list-style: none }
+summary::-webkit-details-marker { display: none }
+:focus-visible { outline: 3px solid #1275dd; outline-offset: 4px }
+.hero :focus-visible { outline-color: white }
+svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; width: 1.25em; height: 1.25em; flex: none }
+.icons { position: absolute; width: 0; height: 0 }
+.diagonal { transform: rotate(-45deg) }
+.wrap { width: min(87%, 83rem); margin: auto }
+.pill, .icon, .link, .jump, .brand, .note-head, .note-bottom, .actions, .bar, nav, .trade-list button,
+summary, .selector button, figcaption, footer .wrap, footer a, .demo-bar {
+  display: flex;
+  align-items: center;
+}
+.pill {
+  justify-content: center;
+  gap: 1.2rem;
+  border-radius: 100px;
+  padding: 0 1.55rem;
+  min-height: 3.6rem;
+  font-weight: 650;
+  font-size: 1.075rem;
+  letter-spacing: -.02em;
+  transition: background-color .18s;
+}
+.pill svg, .link svg, .jump svg { stroke-width: 2; transition: translate .18s }
+.dark, .gold, .outline { box-shadow: var(--lift) }
+.dark { color: white; background: linear-gradient(145deg, #5a7160, #3c5547); text-shadow: 0 1px 1px #102d2044 }
+.dark:hover { background: #374d40 }
+.gold { background: var(--champagne); color: #29352c }
+.gold:hover { background: #f9e7be }
+:is(.dark, .gold, .outline):active { box-shadow: inset 0 2px 4px #3a2a1440; translate: 0 1px }
+.gold:hover svg, .link:hover svg { translate: 3px 0 }
+.icon { justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; font-size: 1.1rem }
+.icon:hover { background: #1023210d }
+
+/* Navigation */
+header { position: relative; z-index: 2 }
+header, footer, .letterhead {
+  isolation: isolate;
+  background: linear-gradient(#fff9ef40,#fff9ef40), var(--paper) url(assets/letterhead.webp) left top / max(100%,760px) auto no-repeat;
+  box-shadow: inset 0 1px 0 #ffffffdb, 0 1px 0 #614e3126, 0 3px 8px #422d1114;
+}
+/* Resolve the texture here so pages in roofing/ use the same asset as the homepage. */
+.locator, .map button, .radar, .request, article { background: var(--ivory) }
+:where(.switch, #measure) { background: var(--sage) }
+:where(.blueprint, .estimate) { background: var(--grid) }
+.bar { justify-content: space-between; min-height: 5.3rem; gap: 1rem }
+.brand { width: 12rem; flex: none; min-height: 2.75rem }
+/* The artwork includes the porcelain rim and its shadow. Align the ink to the page grid. */
+.brand .raised {
+  flex: none;
+  width: 114.5%;
+  height: auto;
+  margin-left: -8.36%;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  filter: brightness(1.065) contrast(1.055);
+  mask-image: linear-gradient(to right, transparent, black 6.7%, black 94.8%, transparent);
+}
+.brand .flat { display: none }
+/* WebKit can retain a screen picture source in print. Switch visibility directly. */
+@media print, (forced-colors: active) {
+  .brand .raised { display: none }
+  .brand .flat { display: block; width: 100%; height: auto }
+}
+@media print {
+  :root, header, footer, .letterhead { background: white }
+  *, *::before, *::after { box-shadow: none !important; text-shadow: none !important }
+}
+nav { gap: clamp(1.5rem,3.2vw,3.5rem); letter-spacing: -.018em; font-weight: 550 }
+nav details { position: relative }
+nav a, nav summary { padding: .8rem 0 }
+nav summary { gap: .4rem }
+nav summary svg { width: 1rem }
+nav details[open] summary svg { transform: rotate(180deg) }
+nav a:hover, nav summary:hover, .faq summary:hover { color: var(--pine) }
+.trade-list {
+  position: absolute;
+  top: 100%;
+  left: -1.1rem;
+  width: 13rem;
+  background: var(--ivory);
+  padding: .45rem;
+  box-shadow: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+}
+.trade-list :is(button,a) { display: flex; align-items: center; width: 100%; gap: .75rem; padding: .75rem; border: 0; border-radius: .5rem }
+.trade-list .diagonal { margin-left: auto }
+.trade-list :is(button,a):hover { background: #f1f4ee }
+.bar .pill { font-size: .97rem; min-height: 2.85rem; padding: 0 1.25rem; gap: .75rem }
+.toggle { display: none }
+
+/* A single visit, shared by the trade selector and the example below */
+.hero { position: relative; isolation: isolate; background: var(--ink); color: #fffef9 }
+.scene, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1 }
+.scene { object-fit: cover; object-position: 68% 16% }
+.hero::after {
+  content: '';
+  background: linear-gradient(90deg,rgba(26,36,30,.8),rgba(25,34,30,.59) 32%,transparent 67%),
+              linear-gradient(0deg,rgba(18,25,19,.52),transparent 30%);
+}
+.cover {
+  min-height: clamp(40rem, 49vw, 51rem);
+  display: grid;
+  grid-template-columns: 58% 42%;
+  grid-template-rows: 1fr auto;
+  padding: 3rem 0;
+  align-items: end;
+  position: relative;
+}
+.pitch { align-self: center; padding: 2.4rem 0 4.4rem }
+h1, h2 { text-wrap: balance; font-weight: 600 }
+h1 { font-size: clamp(4.4rem, 7.4vw, 7.5rem); line-height: .99; letter-spacing: -.038em; word-spacing: .02em; font-weight: 540; margin-left: -.044em }
+.pitch p {
+  max-width: min(23em, 92%);
+  margin: 1.65rem 0 2.1rem;
+  font-size: clamp(1.15rem,1.53vw,1.45rem);
+  line-height: 1.45;
+  font-weight: 425;
+  letter-spacing: -.012em;
+  color: #f3f6f4;
+  text-wrap: pretty;
+}
+.actions { gap: 1.95rem }
+.jump { gap: .55rem; font-size: 1.04rem; letter-spacing: -.015em; min-height: 3rem; font-weight: 550 }
+.jump svg { transform: rotate(90deg) }
+.jump:hover svg { translate: 0 3px }
+.selector { display: flex; gap: 1.8rem; grid-column: 1; width: max-content }
+.selector button {
+  justify-content: center;
+  position: relative;
+  font-weight: 550;
+  letter-spacing: -.01em;
+  font-size: 1.05rem;
+  gap: .6rem;
+  padding: .72rem .15rem .88rem;
+  color: #ffffffbe;
+}
+.selector button::after {
+  content: '';
+  position: absolute;
+  height: 3px;
+  border-radius: 8px;
+  background: transparent;
+  inset: auto 0 0;
+}
+.selector button[aria-pressed=true], .selector button:hover { color: white }
+.selector button[aria-pressed=true]::after { background: var(--gold) }
+.selector button[aria-pressed=true] svg { color: var(--gold) }
+.selector svg { width: 1.4em; height: 1.4em }
+.note {
+  position: absolute;
+  right: 0;
+  bottom: 3rem;
+  width: min(22.75rem,42%);
+  text-align: left;
+  padding: 1.1rem 1.3rem 1rem;
+  box-shadow: var(--sheet);
+  border: 1px solid #ffffffa6;
+  background: var(--ivory);
+  color: var(--ink);
+  border-radius: 1.15rem;
+  transition: transform .2s;
+}
+.note:hover { transform: translateY(-4px) }
+.note-head { gap: .6rem; font-size: .97rem; font-weight: 650; letter-spacing: -.015em }
+.badge {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ivory);
+  box-shadow: var(--edge), 0 1px 3px #67472538;
+  flex: none;
+}
+.note-tag { display: inline-flex; align-items: center; gap: .42rem; padding: .46rem .7rem; line-height: 1.25 }
+.note-icon svg { width: 1.1rem; height: 1.1rem; display: block }
+#time { margin-left: auto; font-size: .8125rem; color: var(--muted); font-weight: 500 }
+#quote { display: block; margin: .75rem 0 .5rem; font-size: 1.18rem; letter-spacing: -.026em; font-weight: 550 }
+.note-bottom { font-size: .875rem; gap: .3rem; color: var(--muted) }
+.note-bottom .diagonal { margin-left: auto; color: var(--ink); width: 1.4rem; height: 1.4rem }
+
+/* Example and common questions */
+.how, .faq { display: grid; grid-template-columns: 43% 50%; justify-content: space-between; padding: clamp(4rem,7vw,7.5rem) 0 }
+h2 { font-size: clamp(2.7rem,4.1vw,4.2rem); line-height: 1.07; letter-spacing: -.043em }
+.steps { margin: 2.2rem 0 1.5rem }
+.steps button { width: 100%; display: flex; text-align: left; padding: 1rem 0; gap: 1.2rem; border-top: 1px solid var(--line); color: var(--muted) }
+.steps button > span:first-child { padding-top: .2rem; font-variant-numeric: tabular-nums }
+.steps strong { display: block; font-weight: 600; font-size: 1.32rem; letter-spacing: -.03em }
+.steps button[aria-pressed=true] { border-color: var(--ink); color: var(--ink) }
+.steps button:hover strong { color: var(--pine) }
+.explain { display: none; margin: .45rem 0; max-width: 27em; color: var(--muted); font-size: 1.075rem; line-height: 1.55 }
+[aria-pressed=true] .explain { display: block }
+.link { gap: .8rem; color: var(--pine); font-weight: 650; font-size: 1.08rem; min-height: 2.8rem }
+figure { border-radius: 1.6rem; background: var(--sage); box-shadow: var(--sheet); overflow: hidden; display: grid; align-content: center }
+figure img { width: 100%; height: auto }
+figcaption { margin: 0 auto 1.8rem; padding: 1.1rem; width: 85%; background: var(--ivory); gap: .95rem; border-radius: 1rem; box-shadow: var(--sheet) }
+.badge { width: 2.6rem; height: 2.6rem; color: var(--ink); font-size: 1.15rem }
+#caption { display: block; font-size: 1.125rem; letter-spacing: -.025em }
+#caption-info { display: block; color: #405444; font-size: .96rem }
+.faq { border-top: 1px solid var(--line) }
+.faq summary { font-size: clamp(1.18rem,1.5vw,1.38rem); font-weight: 600; letter-spacing: -.02em; justify-content: space-between; gap: 1rem; padding: 1.5rem 0 }
+.faq details { border-bottom: 1px solid var(--line) }
+.faq details:first-child summary { padding-top: .6rem }
+.faq summary::after { content: '+'; font-weight: 425; font-size: 1.6rem; line-height: 1 }
+.faq details[open] summary::after { content: '−' }
+.faq p, .examples { padding: 0 2.2rem 1.5rem 0; font-size: 1.065rem; line-height: 1.6; color: var(--muted) }
+.examples { display: flex; flex-wrap: wrap; gap: 0 1.25rem; padding-right: 0 }
+.examples button, .text-link { color: var(--pine); text-decoration: underline; text-underline-offset: .2em }
+.examples button { min-height: 2.75rem }
+footer { background-size: auto, cover; border-top: 1px solid var(--line); color: var(--ink) }
+footer .wrap { gap: 2rem; padding: 3rem 0 }
+footer .brand { width: 10rem }
+footer span { font-size: .875rem; color: var(--muted) }
+footer a:last-child { gap: .5rem; margin-left: auto; min-height: 2.75rem }
+footer svg { transform: rotate(-90deg) }
+
+/* The demo is short enough to use without leaving the page. */
+body:has(dialog[open]) { overflow: hidden }
+dialog {
+  width: min(29.5rem, 94%);
+  max-width: none;
+  max-height: 94dvh;
+  border: 0;
+  border-radius: 1.35rem;
+  padding: 0;
+  color: var(--ink);
+  background: var(--stock);
+  box-shadow: var(--sheet), 0 1.5rem 4rem #10201545;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #17241ea8; backdrop-filter: blur(5px) }
+.demo-bar { padding: .58rem .8rem .58rem 1.5rem; background: var(--ivory); border-bottom: 1px solid var(--line); gap: .2rem }
+.demo-bar strong { font-size: 1.1rem; letter-spacing: -.02em; margin-right: auto }
+#job { padding: 1.55rem 1.5rem .8rem }
+#job h2 { font-size: 2.05rem; margin: .25rem 0 1.1rem; outline: 0; text-wrap: pretty }
+#job p { color: var(--muted); text-wrap: pretty }
+#job .role { font-size: .9rem; font-weight: 650; color: var(--pine) }
+.lots { position: relative; container-type: inline-size; align-self: center }
+.lots span { position: absolute; top: 59%; left: 25.67%; translate: -50% -50%; color: #294a3e; font: 700 4.7cqw/1 Arial,sans-serif; pointer-events: none }
+.lots span:nth-of-type(2) { left: 64.16% }
+.lots span:nth-of-type(3) { top: 83%; left: 50%; font-size: 4cqw }
+.lots.plain-art span { display: none }
+#job .lots { margin-top: 1.15rem }
+.illustration { cursor: pointer; aspect-ratio: 2; width: 100%; height: auto; display: block; border-radius: .9rem }
+.lots.flipped img { transform: scaleX(-1) }
+.lots.flipped span:first-of-type { left: 74.33% }
+.lots.flipped span:nth-of-type(2) { left: 35.84% }
+.visit-link { display: flex; justify-content: center; align-items: center; gap: .45rem; color: var(--pine); font-weight: 600; padding: .7rem 0 }
+.suggestion { margin: .8rem 0; padding: .8rem 1rem; border-radius: .7rem; border: 1px solid #b6c8b6 }
+.suggestion summary { color: var(--pine); font-weight: 650; justify-content: space-between }
+.suggestion summary::after { content: '+' }
+.suggestion[open] summary::after { content: '−' }
+.suggestion p { font-size: .94rem; margin: .55rem 0 0 }
+#job .correction:not(:empty) { color: #823d12; margin-top: .8rem; font-size: .96rem; font-weight: 600 }
+#job .map-hint { min-height: 3em; margin-top: .8rem; font-size: .96rem; font-weight: 600 }
+#job .map-hint + .choices { margin-top: .6rem }
+blockquote { padding: .9rem 1.1rem; background: var(--sage); box-shadow: var(--well); margin: 1rem 0; font-size: 1.13rem; line-height: 1.45; font-weight: 550; border-radius: .75rem; letter-spacing: -.015em }
+select, textarea, input:not([type=number],[type=range],[type=checkbox]) { box-shadow: var(--well) }
+label { display: block; font-weight: 600; margin-top: 1.4rem }
+select { font: inherit; width: 100%; padding: .8rem; color: var(--ink); background: white; border-radius: .65rem; border: 1px solid #a7b2ab; margin: .45rem 0 }
+.small { font-size: .92rem }
+dl { margin: .9rem 0 }
+dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .72rem 0; border-bottom: 1px solid var(--line) }
+dt { color: var(--muted) }
+dd { text-align: right; font-weight: 650 }
+.choices { display: grid; margin-top: 1.35rem; gap: .55rem }
+.choices .pill { min-height: 3.15rem; font-size: 1.025rem; padding: .5rem .9rem }
+.choices .plain { min-height: 2.75rem }
+.outline { border: 1px solid #94a69e; background: var(--ivory) }
+.outline:hover, .plain:hover { background: #e7ece4 }
+.notice { padding: 0 1.5rem 1.25rem; text-align: center; text-wrap: balance; font-size: .82rem; color: var(--muted) }
+
+@media (max-width: 66rem) {
+  .wrap { width: 90% }
+  .cover { min-height: 37rem; padding: 2.3rem 0 }
+  .note { bottom: 2.3rem; padding: 1rem }
+  #quote { font-size: 1.08rem }
+  .actions { gap: 1.25rem }
+  .pitch { padding: 1.6rem 0 5rem }
+  .pitch p { max-width: 86% }
+  .selector { gap: 1.2rem }
+  .how, .faq { grid-template-columns: 45% 50% }
+  figcaption { width: 90% }
+}
+@media (max-width: 52rem) {
+  .bar { min-height: 4.45rem; gap: .45rem }
+  .brand { width: 10rem }
+  .bar .pill { margin-left: auto; font-size: .92rem; gap: .5rem; min-height: 2.7rem; padding: 0 1.1rem }
+  .toggle { display: flex; margin-right: -.5rem }
+  nav { display: none; position: absolute; top: 100%; inset-inline: 0; padding: 0 5% 1rem; background: var(--stock); box-shadow: var(--sheet) }
+  nav.open { display: block }
+  nav a, nav summary { display: flex; justify-content: space-between; border-top: 1px solid var(--line) }
+  .trade-list { position: static; width: 100%; background: transparent; padding: 0; border: 0; box-shadow: none }
+  .cover { grid-template-columns: 55% 45%; min-height: 35rem }
+  h1 { font-size: 8vw }
+  .pitch p { max-width: 94%; font-size: 1.1rem }
+  .pitch { padding-bottom: 7rem }
+  .jump { display: none }
+  .scene { object-position: 71% center }
+  .selector { gap: .95rem }
+  .selector button { font-size: .94rem; gap: .4rem }
+  .note { width: 47% }
+  .note-head { font-size: .9rem; gap: .4rem }
+  #quote { font-size: 1.05rem }
+  .how, .faq { grid-template-columns: 1fr; gap: 2rem }
+  figcaption { width: 89% }
+  .steps { margin: 0 }
+  .explain { max-width: 100% }
+  .faq { padding: 3.5rem 0 }
+  footer .wrap { flex-wrap: wrap; gap: .7rem }
+  footer span { order: 3; width: 100% }
+}
+@media (max-width: 44rem) {
+  .wrap { width: 89% }
+  .bar { min-height: 4.2rem }
+  .brand { width: 8.7rem }
+  .bar .pill { font-size: .85rem; gap: .4rem; padding: 0 .95rem; min-height: 2.5rem }
+  .hero {
+    --portrait: clamp(19rem, 90vw, 34rem);
+    background: linear-gradient(158deg, #fff9ee42 42%, #f8f2e580 72%, #d8e2d568), var(--grain);
+    color: var(--ink);
+  }
+  .hero::after { display: none }
+  .hero :focus-visible { outline-color: #1275dd }
+  .scene {
+    object-position: 81% 20%;
+    height: var(--portrait);
+    mask-image: linear-gradient(#000 42%, #0004 68%, transparent 94%);
+  }
+  .cover { display: flex; flex-direction: column; align-items: flex-start; padding: calc(var(--portrait) * .71) 0 1.4rem }
+  .hero .sample, .hero .pitch p, .hero .selector button { color: var(--ink) }
+  .pitch { width: 100%; padding: 0 }
+  h1 { font-size: clamp(3.1rem,13.2vw,5.2rem); line-height: 1.01; letter-spacing: -.032em }
+  .pitch p { max-width: 25em; font-size: 1.04rem; margin: 1.05rem 0 1.35rem }
+  .actions { gap: 1rem }
+  .jump { display: flex; font-size: .92rem; gap: .25rem }
+  .gold { min-height: 3.15rem; font-size: .98rem; padding: 0 1.2rem; gap: .8rem }
+  .selector { width: 100%; justify-content: space-between; margin-top: .9rem; gap: .4rem; border-bottom: 1px solid #b6c4b7 }
+  .selector button { font-size: 1rem; flex: 1; padding-bottom: .8rem }
+  .selector button::after { bottom: -1px }
+  .selector button[aria-pressed=true] svg { color: var(--pine) }
+  .selector button[aria-pressed=true]::after { background: #78977b }
+  .note { position: static; width: 100%; margin-top: 1.15rem; padding: .9rem 1rem; border-radius: .95rem }
+  #quote { margin: .55rem 0 .28rem }
+  .note-tag { font-size: .87rem; padding: .42rem .6rem }
+  .note-icon svg, .note-bottom svg { width: 1rem; height: 1rem }
+  .note-head { gap: .55rem }
+  .how, .faq { padding: 3.3rem 0; gap: 1.3rem }
+  h2 { font-size: clamp(2.05rem,8.6vw,2.75rem) }
+  .steps button { padding: .85rem 0; gap: 1rem }
+  .steps strong { font-size: 1.19rem }
+  .explain, .faq p { font-size: 1rem }
+  .faq p { padding-right: .5rem }
+  figure { border-radius: 1rem }
+  figcaption { margin-bottom: 1.1rem; padding: .8rem; gap: .6rem }
+  .badge { width: 2.2rem; height: 2.2rem; font-size: 1rem }
+  #caption { font-size: 1rem }
+  #caption-info { font-size: .86rem }
+  footer .wrap { padding: 2rem 0 }
+  .demo-bar { padding: .35rem .6rem .35rem 1.1rem }
+  #job { padding: 1rem 1.1rem .6rem }
+  #job h2 { font-size: 1.75rem; margin-bottom: .8rem }
+  .notice { padding: 0 1rem .9rem }
+  .choices { margin-top: 1rem }
+}
+@media (max-width: 22.5rem) {
+  .bar .pill svg, .jump { display: none }
+  .bar .pill { padding: 0 .7rem; font-size: .82rem }
+  .bar { gap: .2rem }
+  .brand { width: 7.45rem }
+  .selector button { font-size: .875rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  * { transition: none !important }
+}
+
+/* One sample visit seen from both sides of the handoff. */
+.sample { display: block; color: #f2f5ed; font-size: .93rem; margin-top: .85rem }
+.pitch:has(.sample) { padding-bottom: 2.2rem }
+.how .paths { display: flex; flex-wrap: wrap; gap: .15rem 1.5rem; align-items: center }
+.paths a { display: flex; align-items: center; gap: .35rem; font-size: 1rem; min-height: 2.75rem }
+.paths a:hover { color: var(--pine) }
+.how.callback figure, .how:not(.callback) :is(.handoff, .paths a) { display: none }
+
+/* A raised slip marks the decision or follow-up. Its text carries the meaning
+   even in print, with no color, or when motion is turned off. */
+.ticket {
+  color: var(--ink);
+  background: linear-gradient(158deg,#fff2d2db,#f6deaaae 60%,#e7c57f8f), var(--grain);
+  border-radius: .63rem;
+  box-shadow: inset 1px 1px 1px #fff9e8, inset -1px -1px 1px #9e6f292d,
+              0 2px 0 #b99b5f, 1px 3px 5px #2f200d35, 2px 9px 11px -4px #45290d47;
+}
+.job-ticket { display: flex; align-items: center; margin: 1rem 0 1.25rem; padding: .85rem 1rem; gap: .8rem; line-height: 1.3 }
+.job-ticket strong, .job-ticket small { display: block; letter-spacing: -.015em }
+.job-ticket strong { font-weight: 660; font-size: 1.045rem }
+.job-ticket small { margin-top: .22rem; font-size: .92rem }
+.job-ticket svg { width: 1.4rem; height: 1.4rem }
+.scope-ticket { width: fit-content; max-width: 92%; margin-inline: auto; padding: .7rem 1.15rem; font-weight: 610; text-wrap: balance }
+.ticket:empty { display: none }
+
+.handoff {
+  min-width: 0;
+  container-type: inline-size;
+  background: var(--stock);
+  border-radius: 1.3rem;
+  overflow: hidden;
+  box-shadow: var(--sheet);
+  align-self: center;
+  scroll-margin-top: 1.25rem;
+}
+.letterhead { display: flex; align-items: center; padding: .15rem 5cqw; gap: 5cqw }
+.letterhead .brand { width: clamp(6.9rem, 27cqw, 9.5rem) }
+.letterhead > :last-child {
+  color: var(--muted);
+  font-size: clamp(.78rem,2.5cqw,.9rem);
+  border-left: 1px solid #574a3054;
+  padding-left: 3cqw;
+  line-height: 1.2;
+}
+.visit { padding: clamp(1rem,3.5cqw,1.55rem) 4cqw clamp(1.25rem,4cqw,1.7rem) }
+.location { display: flex; align-items: center; gap: .32rem; color: var(--muted); font-weight: 580; font-size: clamp(.82rem,2.6cqw,.96rem) }
+.visit h3 {
+  font-weight: 610;
+  font-size: clamp(1.42rem,5.95cqw,2.18rem);
+  line-height: 1.08;
+  letter-spacing: -.047em;
+  text-wrap: balance;
+  margin: .4rem 0 clamp(.9rem,3.4cqw,1.25rem);
+}
+#handoff-status {
+  text-align: center;
+  font-size: clamp(.95rem,3cqw,1.08rem);
+  font-weight: 540;
+  line-height: 1.35;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+}
+.ticket-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: .95rem }
+.ticket-actions .pill { min-height: 2.9rem; padding: .65rem clamp(.75rem,3.4cqw,1.6rem); font-size: clamp(.89rem,3.25cqw,1rem); line-height: 1.22 }
+.ticket-actions [hidden] { display: none }
+.how.callback .steps button[aria-pressed=true] { box-shadow: inset 0 2px var(--gold); border-color: var(--gold) }
+@media (44rem < width <= 52rem) {
+  .hero:has(+ .callback) .jump { display: flex; font-size: .93rem; gap: .3rem }
+  .hero:has(+ .callback) .gold { padding-inline: 1rem; font-size: 1rem; gap: .75rem }
+}
+
+.callback-team {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  container-type: inline-size;
+  border-radius: .95rem;
+  box-shadow: 0 2px 4px #35250833;
+  background: var(--paper);
+}
+#portraits .callback-team { min-height: clamp(12.3rem,49cqw,17.1rem); margin-bottom: clamp(2.75rem,8cqw,3.25rem) }
+.rep, .office {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: #25392f;
+  padding: 1rem 3.2cqw;
+  color: #fffdf6;
+}
+.rep { border-radius: .95rem 0 0 .95rem }
+.office { border-radius: 0 .95rem .95rem 0 }
+.callback-team[data-owner] :is(.rep, .office) { padding-bottom: clamp(2.85rem,9.5cqw,3.45rem) }
+.rep::before, .office::before, .rep::after, .office::after { content: ''; position: absolute; inset: 0; z-index: -1 }
+.rep::before { background: url(assets/roofing.webp) 85% 22% / cover }
+.office::before { background: url(assets/office.webp) 60% 20% / cover }
+.rep::after, .office::after { background: linear-gradient(transparent 29%,#10241c3b 43%,#102419d9 75%,#13281e) }
+.offline .office::before { filter: saturate(.12) brightness(.72) }
+.assigned[data-owner="Maya"] .rep::before, .assigned[data-owner="Sam"] .office::before { filter: saturate(.62) brightness(.82) }
+:is(.rep, .office) strong { font-weight: 600; font-size: clamp(1.5rem,7cqw,2.25rem); line-height: 1.04; letter-spacing: -.04em }
+:is(.rep, .office) span { font-size: clamp(.82rem,3cqw,.96rem); margin-top: .18rem; line-height: 1.25 }
+.ticket-track { position: absolute; inset: auto 0 0; transform: translateY(42%); pointer-events: none }
+.call-ticket {
+  display: grid;
+  justify-content: center;
+  gap: .125rem;
+  width: 46%;
+  margin-left: 2%;
+  padding: clamp(.58rem,2cqw,.82rem) .12rem;
+  text-align: center;
+  line-height: 1.25;
+}
+.call-ticket strong { display: flex; justify-content: center; align-items: center; gap: .38em; font-weight: 680; letter-spacing: -.025em; font-size: clamp(.875rem,3.35cqw,1.125rem) }
+.call-ticket svg { width: 1em; height: 1em }
+.call-ticket small { font-size: clamp(.745rem,3.05cqw,.9rem); letter-spacing: -.01em; text-wrap: balance }
+[data-owner="Maya"] .call-ticket { transform: translateX(50cqw) }
+@keyframes pass-ticket {
+  0% { transform: translateX(0) }
+  34% { transform: translate(12cqw,-.57rem) rotate(-2.4deg); box-shadow: 0 2px 0 #b99b5f, 2px 16px 20px -4px #2a180860 }
+  100% { transform: translateX(var(--pass-distance,50cqw)) }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .rep::before, .office::before { transition: filter .42s ease }
+  .passing .call-ticket { animation: pass-ticket .58s cubic-bezier(.37,0,.21,1) both }
+}
+@media print, (forced-colors: active) {
+  .ticket, .rep, .office { box-shadow: none; background: Canvas; color: CanvasText; border: 1px solid }
+  .rep::before, .office::before, .rep::after, .office::after { display: none }
+}
+#job .callback-team { height: 9.35rem; margin-bottom: .9rem }
+#job .callback-team[data-owner] { height: 10.3rem; margin-bottom: 2.65rem }
+#job .callback-team .rep::before { background-position: 85% 17% }
+#job .callback-team .office::before { background-position: 62% 13% }
+@media (max-width: 55.99rem) {
+  #job .callback-team :is(.rep, .office)::after { background: linear-gradient(transparent 10%,#13281eee 75%) }
+  #job:has(.callback-team) .choices { gap: .35rem; margin-top: .8rem }
+  #job:has(.callback-team) dl { margin-block: .6rem }
+  #job:has(.callback-team) dl div { padding-block: .5rem }
+}
+@media (min-width: 56rem) {
+  dialog:has(.callback-team) { width: 56rem }
+  #job:has(.callback-team) { position: relative; padding-left: 28rem; min-height: 27rem }
+  #job .callback-team, #job .callback-team[data-owner] { position: absolute; inset: 1.5rem auto 0 1.5rem; width: 25rem; height: auto; max-height: 27rem; margin: 0 }
+  #job .callback-team[data-owner] { bottom: 2.35rem }
+  #job .callback-team .rep::before { background-position: 82% 40% }
+  #job .callback-team :is(.rep, .office) strong { font-size: 2.35rem }
+  #job .callback-team :is(.rep, .office) span { font-size: 1.02rem }
+  dialog:has(.callback-team) .notice { margin-top: .6rem }
+}
+@media (max-width: 52rem) {
+  .how .story { display: contents }
+  .how .paths { grid-row: 4; gap: .12rem 1.3rem }
+  .handoff { grid-row: 2; width: 100%; max-width: 38rem; justify-self: center }
+  .pitch:has(.sample) { padding-bottom: 6rem }
+}
+@media (max-width: 44rem) {
+  .pitch:has(.sample) { padding-bottom: 0 }
+  .sample { font-size: .85rem; margin-top: .7rem }
+  .how .paths a { font-size: .95rem }
+  .how.callback { padding-top: 2.25rem }
+  #handoff-status { min-height: 2.7em; display: grid; align-content: center }
+}
+@media (max-width: 22.5rem) {
+  .hero:has(+ .callback) .jump { display: flex; font-size: .84rem }
+  .hero:has(+ .callback) .actions { gap: .68rem }
+  .hero:has(+ .callback) .gold { padding-inline: .9rem; gap: .45rem; font-size: .9rem }
+  .note-tag { gap: .3rem; padding-inline: .38rem; font-size: .8rem }
+  .note-head { gap: .25rem }
+  .note-head #time { font-size: .75rem }
+  .ticket-actions { gap: .42rem }
+  .ticket-actions .pill { padding-inline: .66rem }
+}

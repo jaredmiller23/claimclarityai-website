@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Roofing Canvassing Software Demo | JobClarity</title>
+  <meta name="description" content="Try JobClarity’s roofing canvassing demo. Pick a street on a sample hail map, log a door knock and see who calls back to schedule a roof inspection.">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="apple-touch-icon" href="../assets/touch-icon.png">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="roofing.css">
+  <script src="../shared.js" defer></script>
+  <script src="../knock.js" defer></script>
+  <script src="gable.js" defer></script>
+  <script src="roofing.js" defer></script>
+</head>
+<body id="top">
+  <svg class="icons" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="call" viewBox="0 0 24 24"><path d="M7 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2c-3-1.5-5.5-4-7-7l2-2Z"/><path d="M21 3l-7 7m0-5v5h5"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-6 10-8 12-2-2-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7 5v14M17 5v14"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../index.html">
+        <img class="raised" src="../assets/jobclarity-raised.webp" width="836" height="300" alt="JobClarity">
+        <img class="flat" src="../assets/jobclarity.svg" width="1390" height="316" alt="JobClarity">
+      </a>
+      <nav id="nav" aria-label="Main">
+        <a href="#storm">Storm map</a>
+        <a href="#measure">Roof measurements</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="pill dark" href="#walkthrough"><span><span class="plan">Plan a </span>walkthrough</span> <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button class="icon toggle" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <img class="scene" src="after-storm.webp" alt="" fetchpriority="high">
+      <div class="wrap cover">
+        <div class="pitch">
+          <span class="trade-name">Roofing canvassing software demo</span>
+          <h1 id="headline">After the storm,<br>who calls back?</h1>
+          <p>Pick a street, log a knock without signal, and see who follows up with the homeowner.</p>
+          <div class="actions">
+            <a class="pill gold" href="#storm">Try the storm demo <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="jump" href="#measure">Check a roof <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <a href="#storm" class="locator" aria-label="Explore Willow Lane on the storm map">
+        <svg aria-hidden="true"><use href="#pin"/></svg> Willow Lane <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </section>
+
+    <section class="wrap pair storm" id="storm" aria-labelledby="map-title">
+      <div class="instructions">
+        <h2 id="map-title">Where would <br>you knock?</h2>
+        <p>It’s the morning after a hailstorm. Pick a street to try the job as Sam, a roofing rep. Then switch to Maya’s desk in the office.</p>
+        <div class="street-list">
+          <button data-street="willow">Willow Lane <span></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button data-street="cedar">Cedar Drive <span></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <p class="fine">Fictional storm and homes. Each reading is a radar estimate for an area. Only an inspection can tell you what happened on a roof.</p>
+        <p class="fine">Taking notes on paper? Print the <a class="text-link" href="canvassing-sheet.html">free roofing canvassing sheet</a> to track callbacks.</p>
+      </div>
+      <div class="radar">
+        <div class="map-controls">
+          <strong>Hail estimate</strong>
+          <div class="switch" role="group" aria-label="Hail layer">
+            <button data-layer="swath" aria-pressed="true">Swath</button>
+            <button data-layer="cells" aria-pressed="false">Grid</button>
+            <button data-layer="off" aria-pressed="false">Off</button>
+          </div>
+        </div>
+        <div class="map" data-view="swath">
+          <svg class="cells" viewBox="0 0 800 600" aria-hidden="true">
+            <defs><filter id="soft" x="-25%" width="150%" y="-25%" height="150%"><feGaussianBlur stdDeviation="32"/></filter></defs>
+            <g id="hail"></g>
+          </svg>
+          <button data-street="willow" aria-label="Knock on Willow Lane">Willow Lane</button>
+          <button data-street="cedar" aria-label="Knock on Cedar Drive">Cedar Drive</button>
+          <div class="key" aria-label="Hail size bands in inches">
+            <span>0.5″+</span><span>1″+</span><span>1.5″+</span>
+          </div>
+        </div>
+        <div class="timeline">
+          <button id="playback" class="icon dark" aria-label="Play storm"><svg aria-hidden="true"><use href="#play"/></svg></button>
+          <div>
+            <label for="frame">May 8 · Sample MESH</label>
+            <output for="frame" id="time-window"></output>
+            <input type="range" id="frame" min="0" max="3" value="3" step="1" aria-label="Storm time window">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="measure" aria-labelledby="measure-title">
+      <div class="wrap pair">
+        <div class="instructions">
+          <h2 id="measure-title">Does the garage count?</h2>
+          <p>The homeowner at 42 Willow Lane wants a quote. Choose which roofs to include and check what changes before ordering materials.</p>
+          <div class="switch" role="group" aria-label="Roof scope">
+            <button data-garage="no" aria-pressed="true">House only</button>
+            <button data-garage="yes" aria-pressed="false">House + garage</button>
+          </div>
+          <p class="fine">Sample dimensions from the eaves. The estimate includes slope. Verify the edges on site before using it for an order.</p>
+          <a id="open-calculator" class="link" href="roofing-squares-calculator.html">Try the roofing squares calculator <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="blueprint">
+          <div class="area">
+            <span>Estimated roof area</span>
+            <output id="square-feet"></output>
+          </div>
+          <svg viewBox="0 0 560 240" role="img" aria-label="Two gable roofs. House 48 by 30 feet with a 6 in 12 pitch. Garage 20 by 20 feet with a 4 in 12 pitch.">
+            <defs>
+              <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+                <line x1="1" x2="1" y1="0" y2="8" stroke-width="2" stroke="#597260" opacity=".55"/>
+              </pattern>
+            </defs>
+            <g fill="none" stroke-width="1.8">
+              <g transform="translate(42 121)" stroke="currentColor">
+                <path d="M0 0 192-80 312-30 120 50Z" opacity=".55" stroke-dasharray="5 6"/>
+                <path d="M0 0 192-80 252-87 312-30 120 50 60-7Z" fill="#dfebdd"/>
+                <path d="M60-7 252-87 312-30 120 50Z" fill="url(#hatch)"/>
+                <path d="M0 0 120 50M60-7V25" stroke-dasharray="5 5" opacity=".6"/>
+                <path d="M-8-9-3 3m179-90 6 14M-6-4 179-81M-5 12l-5 12m126 37-5 12M-7 18l120 50" stroke-width="1"/>
+              </g>
+              <g id="garage" transform="translate(369 119)" stroke="currentColor">
+                <path d="M0 0 80-33 120-31 160 0 80 34 40 2Z" fill="#dfebdd"/>
+                <path class="shading" d="M40 2 120-31 160 0 80 34Z" fill="url(#hatch)"/>
+                <path d="M0 0 80 34M40 2V17" stroke-dasharray="5 4" opacity=".6"/>
+                <path d="M-8-10-3 3m70-44 5 12M-6-4 70-35M-5 12l-5 12m86 21-5 12M-7 18l80 33" stroke-width="1"/>
+              </g>
+            </g>
+            <g font-size="18" fill="currentColor" stroke="none" text-anchor="middle">
+              <text transform="translate(121 61) rotate(-23)">48 ft</text>
+              <text transform="translate(86 177) rotate(23)">30 ft</text>
+              <text transform="translate(396 84) rotate(-23)">20 ft</text>
+              <text transform="translate(396 171) rotate(23)">20 ft</text>
+              <text x="192" y="224">House · 6/12 pitch</text>
+              <text x="444" y="224">Garage · 4/12 pitch</text>
+            </g>
+          </svg>
+          <p id="scope-status" class="ticket scope-ticket" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap pair" id="walkthrough" aria-labelledby="walk-title">
+      <div class="instructions">
+        <h2 id="walk-title">Walk us through your day.</h2>
+        <p>Try a sample request for your roofing crew. If you already have a conversation going, you can copy a short note instead.</p>
+        <a class="link" href="../walkthrough.html?trade=roofing">Plan my walkthrough <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="request">
+        <label for="crew">Who runs the jobs?</label>
+        <select id="crew">
+          <option>I run my own jobs</option>
+          <option value="We have field reps and office staff" selected>Field reps and office staff</option>
+          <option>We run several crews</option>
+        </select>
+        <label for="topic">What would you like to see?</label>
+        <select id="topic">
+          <option value="how a callback gets from the door to the right person">Keeping track of callbacks</option>
+          <option value="how to choose a street after a storm and log the right house">Storm canvassing</option>
+          <option value="how to check which roofs belong in an estimate">Checking roof estimates</option>
+        </select>
+        <label for="draft">Your request <span class="ticket" id="draft-status">Draft only</span></label>
+        <textarea readonly id="draft" rows="4"></textarea>
+        <button class="pill dark" id="copy-request">Copy my request <svg aria-hidden="true"><use href="#copy"/></svg></button>
+        <p class="fine" role="status" id="copy-status">Copy this into a conversation with the team. Nothing is sent here.</p>
+      </div>
+    </section>
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Common questions</h2>
+      <div>
+        <details><summary>How should I read the storm map?</summary>
+          <p>MESH stands for Maximum Estimated Size of Hail. The swath helps you see a storm’s path. Switch to Grid to see which sample cells the street readings come from. The key shows size ranges in inches. Both homes on each street share one estimate.</p></details>
+        <details><summary>How do I track callbacks after door knocking?</summary>
+          <p>Record the address, the homeowner’s request and who will call. In the demo, Sam keeps the callback until Maya accepts it. If nobody answers, the call stays open and the inspection stays off the calendar.</p></details>
+        <details><summary>What if the homeowner says no?</summary>
+          <p>Choose a house, then try “What if they decline?” You can log the knock and move on without adding a lead or a callback.</p></details>
+        <details><summary>Can I order from these measurements?</summary>
+          <p>No. This example uses invented dimensions and two simple gables. It doesn’t measure an address or account for waste, flashing, or any additional roof sections.</p></details>
+        <details><summary>Is anything in the demo live?</summary>
+          <p>No. This demo simulates the storm, loss of signal, ARIA’s suggestion, office handoff and phone call. Closing the demo clears the visit. It can’t contact a homeowner, book a real appointment or send your walkthrough request.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="../index.html">
+        <img class="raised" src="../assets/jobclarity-raised.webp" width="836" height="300" alt="JobClarity">
+        <img class="flat" src="../assets/jobclarity.svg" width="1390" height="316" alt="JobClarity">
+      </a>
+      <span>© 2026 Clarity AI LLC</span>
+      <a href="#top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+  <dialog closedby="any" aria-labelledby="demo-title">
+    <div class="demo-bar">
+      <strong>Roofing demo</strong>
+      <button class="icon restart" aria-label="Start over"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+      <button class="icon dismiss" aria-label="Close demo"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="job"></div>
+    <p class="notice">Simulation only. No real saves, calls or appointments.</p>
+  </dialog>
+</body>
+</html>

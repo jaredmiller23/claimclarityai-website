@@ -1,56 +1,13 @@
-# ClaimClarityAI Website
+# JobClarity test site
 
-Professional insurance claims assistance website for Jared Miller, licensed CAT adjuster.
+[Try the sample callback](https://claimclarityai.com/#callback). Reconnect Sam’s phone, decide who calls the homeowner and try a missed call. Try the roofing, HVAC and septic examples with fictional job details.
 
-## Overview
+This is a public demonstration. The walkthrough uses sample names and addresses ending in `@example.com`. It has no delivery service. The roofing page can copy a draft to the clipboard when requested. Nothing on the site sends a message or creates a real job.
 
-ClaimClarityAI provides unbiased claims expertise to homeowners and contractors across the TN/VA Tri-Cities region. Built with modern web standards and optimized for mobile responsiveness.
+## Publish a reviewed update
 
-## Features
+Netlify serves the contents of `website/` from `main`. Keep this repository limited to public assets, these instructions and the hosting configuration. There is no build or package install. Use the same directory for local testing and preview deployments.
 
-- **Professional Branding**: Custom spiral logo and consistent visual identity
-- **Real Field Imagery**: Authentic storm damage photos showcasing expertise
-- **Mobile Responsive**: Optimized for field use and desktop viewing
-- **SEO Optimized**: Comprehensive meta tags and accessibility features
-- **Contact Forms**: Netlify-powered forms for consultation requests
-- **Performance Focused**: Fast loading with optimized images
+Open `website/index.html` or run `python3 -m http.server --bind 127.0.0.1 --directory website`. Check every page, confirm that no real contact form is enabled and keep the no-index setting for the test domain. Anyone can visit the site.
 
-## Deployment
-
-This site is deployed via Netlify with GitHub integration for automatic deployments.
-
-### Local Development
-
-1. Clone the repository
-2. Open `index.html` in a web browser
-3. No build process required - static HTML/CSS/JS
-
-### Making Updates
-
-1. Edit files locally
-2. Commit and push to GitHub
-3. Netlify automatically deploys changes
-
-## Structure
-
-```
-├── index.html          # Main website
-├── privacy-policy.html # Privacy policy
-├── terms-of-service.html # Terms of service  
-├── images/            # Logo and photos
-│   ├── logo-icon.png  # Favicon and header logo
-│   ├── logo-cover.png # Brand cover image
-│   ├── jared-field-professional.jpg # About section photo
-│   └── storm-damage-hero.jpg # Hero background
-└── README.md          # This file
-```
-
-## Contact
-
-- **Website**: [claimclarityai.com](https://claimclarityai.com)
-- **Phone**: (423) 482-1486
-- **Email**: jared@claimclarityai.com
-
----
-
-Built with professional expertise and field-tested reliability.
+The artwork uses Instrument Sans. Its license is in [website/assets/OFL.txt](website/assets/OFL.txt).

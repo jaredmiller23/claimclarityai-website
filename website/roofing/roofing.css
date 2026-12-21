@@ -1,0 +1,206 @@
+/* Roofing keeps the main site's type, colors and navigation. */
+.cover {
+  display: flex;
+  align-items: center;
+  min-height: clamp(34rem, 43vw, 45rem);
+  padding-block: clamp(4rem, 6.5vw, 7rem);
+}
+.pitch { padding: 0; width: 100% }
+.trade-name { display: flex; align-items: center; gap: .8rem; font-size: 1.075rem; font-weight: 600; margin-bottom: 1.4rem }
+.trade-name::before { content: ''; width: 2rem; height: 3px; background: var(--gold) }
+h1 { font-size: clamp(4rem, 6.2vw, 6.65rem); line-height: 1.02; letter-spacing: -.045em }
+.pitch p { max-width: 23.8em }
+.scene { object-position: 64% 42% }
+.hero::after { background: linear-gradient(90deg,#19251ed9, #1c29209c 35%,transparent 72%) }
+.locator {
+  position: absolute;
+  left: 77%;
+  top: 56%;
+  translate: -50% -100%;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: .5rem;
+  border-radius: 2rem;
+  font-weight: 650;
+  padding: .68rem 1rem;
+  box-shadow: var(--lift);
+}
+.locator:hover, .map button:hover { background: var(--gold) }
+.locator::before, .locator::after { content: ''; position: absolute; top: 100%; left: 50%; translate: -50% 0 }
+.locator::before { width: 2px; height: 2.8rem; background: var(--gold) }
+.locator::after {
+  top: calc(100% + 2.65rem);
+  width: .72rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid var(--ink);
+  box-shadow: 0 0 0 6px #f5d28466,0 0 0 15px #f5d28438;
+}
+.pair { display: grid; align-items: center; grid-template-columns: 39% 55%; justify-content: space-between; padding-block: clamp(4rem,6vw,6.5rem) }
+.instructions > p { font-size: clamp(1.05rem,1.3vw,1.25rem); color: var(--muted); line-height: 1.55; margin: 1.3rem 0 1.8rem; max-width: 36ch }
+.pair .fine { font-size: .96rem; max-width: 48ch; margin: 1.3rem 0 0; color: var(--muted) }
+.street-list button {
+  width: 100%;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.24rem;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+.street-list button:first-child { border-top: 1px solid var(--line) }
+.street-list span { margin-left: auto; font-size: 1rem; font-weight: 550; color: var(--muted); letter-spacing: normal }
+.street-list button:hover { color: var(--pine) }
+.street-list svg { width: 1.4rem }
+.radar { overflow: hidden; border: 1px solid var(--line); box-shadow: var(--sheet); border-radius: 1.4rem }
+.map-controls, .timeline, .switch, .key, .key span { display: flex; align-items: center }
+.map-controls { padding: .95rem 1.25rem; justify-content: space-between; gap: .45rem; flex-wrap: wrap }
+.map-controls strong { font-size: 1.1rem; letter-spacing: -.02em }
+.switch { padding: .22rem; width: fit-content; border-radius: 3rem; box-shadow: var(--well) }
+.switch button { padding: .52rem 1rem; border-radius: 3rem; font-weight: 600; font-size: .94rem }
+.switch button[aria-pressed=true] { background: var(--ink); color: white; box-shadow: var(--lift) }
+.map {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 4 / 3;
+  background: #e9ebdd url(neighborhood.svg) center / cover;
+  --low: #3796f9;
+  --mid: #ffad00;
+  --high: #e43b71;
+}
+.cells { display: block; position: absolute; width: 100%; height: 100%; inset: 0; opacity: .66; pointer-events: none; z-index: -1; stroke: none }
+.cells .low { fill: var(--low) }
+.cells .mid { fill: var(--mid) }
+.cells .high { fill: var(--high) }
+[data-view="swath"] #hail { filter: url(#soft) }
+[data-view="cells"] .cells { stroke: #ffffffbd; stroke-width: 2 }
+[data-view="off"] :is(.cells,.key) { visibility: hidden }
+.map button {
+  position: absolute;
+  translate: -50% -100%;
+  box-shadow: var(--lift);
+  border-radius: .65rem;
+  font-size: 1.02rem;
+  white-space: nowrap;
+  font-weight: 650;
+  padding: .62rem .85rem;
+  margin-top: -.78rem;
+}
+.map button::after {
+  content: '';
+  position: absolute;
+  bottom: -.78rem;
+  left: 50%;
+  translate: -50% 50%;
+  width: .87rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid white;
+  background: var(--ink);
+  box-shadow: 0 1px 5px #10232150;
+}
+.key { position: absolute; bottom: 1rem; left: 1rem; background: white; padding: .5rem .8rem; gap: .85rem; border-radius: .6rem; font-size: .875rem; box-shadow: 0 3px 10px #10232110 }
+.key span { gap: .35rem }
+.key span::before { content: ''; display: inline-block; background: var(--low); height: .8rem; width: .8rem; border-radius: .2rem }
+.key span:nth-child(2)::before { background: var(--mid) }
+.key span:nth-child(3)::before { background: var(--high) }
+.timeline { padding: 1.15rem 1.25rem; gap: 1rem }
+.timeline div { flex: 1; display: grid; grid-template-columns: auto auto; gap: .1rem; font-size: .95rem }
+.timeline label { margin: 0 }
+.timeline output { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums }
+.timeline input { width: 100%; margin: 0; accent-color: var(--pine); grid-column: 1/-1; height: 1.5rem; cursor: pointer }
+.timeline button:hover { background: var(--pine) }
+
+#measure { box-shadow: var(--well) }
+#measure .link { margin-top: .8rem }
+#measure .switch { background: #d5e0d3; padding: .28rem }
+#measure .switch button { padding: .76rem 1.2rem; font-size: 1rem }
+#measure .switch [aria-pressed=true] { background: #476551 }
+.blueprint {
+  box-shadow: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 1.3rem;
+  padding: 1.9rem 0 1.4rem;
+  text-align: center;
+}
+.area span { color: var(--muted); font-weight: 500 }
+.area output { display: block; font-size: clamp(2rem,3.1vw,3.6rem); line-height: 1.25; letter-spacing: -.045em; font-weight: 600 }
+.blueprint svg { width: 94%; height: auto; display: block; margin: auto }
+#garage { color: #78877e }
+#garage:not(.included) .shading { opacity: 0 }
+#garage.included { color: var(--pine) }
+#scope-status { margin-top: 1rem }
+#walkthrough { align-items: start }
+.request { box-shadow: var(--sheet); padding: 2.2rem; border-radius: 1.4rem }
+.request label:first-child { margin-top: 0 }
+.request label[for=draft] { display: flex; align-items: center; justify-content: space-between; margin-bottom: .8rem }
+#draft-status { padding: .31rem .65rem; font-size: .87rem }
+.request textarea { font: inherit; color: inherit; width: 100%; display: block; padding: .9rem 1.1rem; margin: .5rem 0 1.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: .65rem; resize: vertical }
+.request .fine { margin-top: 1rem; max-width: none }
+.request .pill { min-height: 3.1rem; font-size: 1rem }
+
+@media (max-width: 66rem) {
+  .pair { grid-template-columns: 41% 54% }
+  .locator { left: 80% }
+  nav { gap: 1.35rem }
+}
+@media (max-width: 52rem) {
+  .pair { grid-template-columns: minmax(0,1fr); gap: 2rem; padding-block: 3.2rem }
+  .storm { gap: 1rem }
+  .storm .instructions { display: contents }
+  .storm .instructions p { margin: 0 }
+  .street-list { order: 1 }
+  .storm .fine { order: 2 }
+  .cover { min-height: 31rem }
+  .instructions p, .instructions .fine { max-width: none }
+  #map-title br { display: none }
+  .locator { top: 62%; font-size: .88rem }
+  .pitch p { max-width: 22rem }
+  .instructions p:not(.fine) { margin: 1rem 0 }
+}
+@media (max-width: 44rem) {
+  .hero { --portrait: clamp(18rem, 88vw, 33rem) }
+  .scene { object-position: 85% center }
+  .cover { padding: calc(var(--portrait) * .72) 0 2.6rem }
+  .pitch p { max-width: 26rem }
+  h1 { font-size: min(11.1vw,4.7rem) }
+  .locator { left: 73%; top: calc(var(--portrait) * .45); font-size: .8rem; padding: .55rem .8rem }
+  .locator::before { height: 1.9rem }
+  .locator::after { top: calc(100% + 1.78rem) }
+  .trade-name { font-size: .95rem; margin-bottom: .7rem }
+  .trade-name::before { width: 1.6rem; background: #78977b }
+  .map-controls { padding: .7rem .8rem }
+  .map-controls strong { font-size: .95rem }
+  .switch button { font-size: .83rem; padding: .55rem .7rem }
+  .map button { font-size: .9rem }
+  .key { font-size: .76rem; bottom: .65rem; left: .7rem; padding: .3rem .6rem }
+  .timeline { padding: .8rem; gap: .75rem }
+  .timeline div { font-size: .81rem }
+  .timeline button { width: 2.5rem; height: 2.5rem }
+  .request { padding: 1.3rem }
+  .request textarea { min-height: 9.8rem }
+  .request select { padding: .8rem .4rem }
+  .pair { gap: 1.5rem }
+  .storm { gap: 1rem }
+  .storm .instructions p:not(.fine) { margin: 0 }
+  .blueprint { padding: 1rem 0 }
+  #measure .switch button { font-size: .94rem; padding: .65rem 1rem }
+  .bar .pill svg { display: none }
+}
+@media (max-width: 24rem) {
+  .plan { display: none }
+  .bar .pill span::first-letter { text-transform: uppercase }
+  .bar .pill { padding: 0 .8rem; font-size: .82rem }
+  .actions { gap: .6rem }
+  .actions .gold { padding: 0 1rem; gap: .6rem }
+  .request { padding: 1rem }
+  .switch button { padding: .6rem .5rem }
+  .map-controls { gap: .3rem; padding: .6rem }
+  .timeline div { font-size: .73rem }
+  .request textarea { min-height: 12rem }
+}
