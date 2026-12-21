@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 68" width="80" height="68" role="img" aria-label="Clarity diamond">
+  <g fill-rule="nonzero">
+    <path fill="#45664f" d="M0 22 14.9 1.2 18.2 22Z"/>
+    <path fill="#628369" d="M16.8 0H38L20.2 20.7Z"/>
+    <path fill="#88a58a" d="M22 22 40 .7 58 22Z"/>
+    <path fill="#abc6a9" d="M42 0H63.2L59.8 20.7Z"/>
+    <path fill="#bed4b9" d="M61.8 22 65.1 1.2 80 22Z"/>
+    <path fill="#2c513f" d="M0 24.1H18.9L37 65.3Z"/>
+    <path fill="#69896e" d="M21.3 24.1H58.7L40 68Z"/>
+    <path fill="#90ae91" d="M61.1 24.1H80L43 65.3Z"/>
+  </g>
+</svg>

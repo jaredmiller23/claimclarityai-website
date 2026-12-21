@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" fill="none" stroke="#264c44" stroke-linejoin="round" stroke-width="2.3">
+  <defs>
+    <pattern id="grille" width="8" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 0v16" stroke-width="4"/>
+    </pattern>
+    <path id="blade" fill="#dfe9dc" d="M-9-10Q-44-55-3-62C42-68 5-47 7-10Z"/>
+  </defs>
+  <path fill="#e7ece4" stroke="none" d="M0 0h600v300H0z"/>
+  <g stroke="#c1d1c0" stroke-width="1.5">
+    <path d="M0 35h600M0 79h600M0 123h600M0 167h600M0 211h600M0 255h600"/>
+    <path fill="#dce7d9" d="m54 198 246-75 252 70-245 93z"/>
+  </g>
+  <path d="M363 182q129 32 129-16V57h-11v105q0 37-118 9Z" fill="#f5bd40"/>
+  <path fill="#9bb4a9" d="m224 41 180 30v151l-180-32z"/>
+  <path fill="url(#grille)" d="m225 54 163 27v125l-163-29z"/>
+  <path fill="#f9f7ea" d="m204 240 97 19 2-19-99-14zm172-13 27-6v13l-27 8zm-181-19-26-6v14l26 7z"/>
+  <path fill="#f9f7ea" d="m149 66 75-25 180 30-75 26v152l-180-36Z"/>
+  <path fill="#e1e8dd" d="m149 66 180 31v152l-180-36z"/>
+  <path d="m149 77 180 31 75-26"/>
+  <g transform="matrix(1 .18 0 1 237 159)">
+    <circle r="64" fill="#90ac9f"/>
+    <use href="#blade"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/>
+    <g stroke-width="1.4"><circle r="51"/><circle r="40"/><circle r="29"/><circle r="19"/><path d="M0-64V64M-64 0H64M-45-45l90 90M45-45l-90 90"/></g>
+    <circle r="12" fill="#ffcb41"/>
+  </g>
+  <path fill="#f9f7ea" d="m470 30 32 5v41l-32-5z"/>
+  <path d="m478 43 16 3m-16 6 16 3m-16 6 16 3"/>
+</svg>

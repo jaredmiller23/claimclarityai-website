@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">
+  <title>Plan a JobClarity Walkthrough for Your Crew</title>
+  <meta name="description" content="Preview a JobClarity walkthrough request for your trade, from keeping track of roofing callbacks to pricing a part or adjusting a service route.">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="apple-touch-icon" href="assets/touch-icon.png">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="walkthrough.css">
+  <script src="walkthrough.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img class="raised" src="assets/jobclarity-raised.webp" width="836" height="300" alt="JobClarity">
+        <img class="flat" src="assets/jobclarity.svg" width="1390" height="316" alt="JobClarity">
+      </a>
+      <a class="link" href="index.html#how">Back to demos <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="story">
+      <img src="assets/roofing.webp" alt="" id="scene">
+      <p class="eyebrow">Your walkthrough</p>
+      <h1>What would you change about the way your company works today?</h1>
+      <p>Try a sample request. Follow it from your draft to the team inbox and see who picks up the reply.</p>
+    </div>
+    <div class="preview">
+      <noscript>Turn on JavaScript to try a fictional request. Nothing is collected or sent.</noscript>
+      <form hidden autocomplete="off" aria-label="Sample walkthrough request">
+        <div class="intro">
+          <strong class="ticket" id="draft-label">Sample draft</strong>
+          <button class="text-link" type="button" id="sample">Use an example</button>
+        </div>
+        <p id="privacy">Use fictional details and an @example.com address. Nothing leaves this page.</p>
+        <label for="person">Name</label>
+        <input id="person" required maxlength="70" pattern=".*\S.*">
+        <label for="email">Business email</label>
+        <input id="email" type="email" required maxlength="150" pattern=".+@example\.com" aria-describedby="privacy" title="Use a fictional address ending in @example.com">
+        <label for="trade">Trade</label>
+        <select id="trade" required>
+          <option value="">Choose your trade</option>
+          <option value="roofing">Roofing</option>
+          <option value="hvac">HVAC</option>
+          <option value="septic">Septic service</option>
+          <option value="other">Another trade</option>
+        </select>
+        <label for="issue">Biggest frustration <span>(optional)</span></label>
+        <textarea id="issue" rows="3" maxlength="500" placeholder="Where does a job get stuck?"></textarea>
+        <p role="alert" id="error"></p>
+        <button type="submit" class="pill dark">Show me what’s possible <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        <label class="test"><input id="unavailable" type="checkbox"> Try a failed delivery first</label>
+      </form>
+      <section id="receipt" hidden aria-labelledby="result">
+        <p class="eyebrow">Walkthrough demo</p>
+        <h2 id="result" tabindex="-1">Thanks, <span id="first"></span>.</h2>
+        <p>Your request reached the sample inbox. In a live walkthrough, the team would email you to pick a time. Nothing was sent or booked.</p>
+        <details>
+          <summary>View the sample inbox</summary>
+          <p class="eyebrow">Walkthrough request · Website</p>
+          <strong id="contact"></strong>
+          <p id="address"></p>
+          <p id="note"></p>
+          <p class="eyebrow">Suggested reply · Unsent</p>
+          <p id="reply"></p>
+          <div class="reply-desk">
+            <p id="next" class="ticket" role="status" aria-atomic="true">
+              <strong>Unassigned</strong>
+              <small>Needs a reply</small>
+            </p>
+          </div>
+          <button class="pill dark" id="take">Take this as Maya</button>
+        </details>
+        <button class="text-link" id="clear">Clear sample and start over</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

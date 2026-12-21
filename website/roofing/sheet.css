@@ -1,0 +1,57 @@
+.log { display: none }
+@media screen {
+  .wrap { max-width: 72rem }
+  header { border-bottom: 1px solid var(--line) }
+  main, .guide { display: grid; grid-template-columns: 50% 42%; justify-content: space-between; align-items: center }
+  main { padding-block: clamp(2rem, 5vw, 5rem); gap: clamp(2.5rem, 6vw, 6rem) 0 }
+  h1 { font-size: clamp(4rem, 7.2vw, 6.6rem) }
+  p { font-size: 1.12rem; line-height: 1.55; text-wrap: pretty }
+  .intro { margin: 1.6rem 0 2rem; max-width: 27em; font-size: clamp(1.125rem, 1.6vw, 1.38rem) }
+  .actions { flex-wrap: wrap; gap: .6rem 1.25rem; font-weight: 600 }
+  .hint { margin-top: 1rem; font-size: .95rem; color: var(--muted); max-width: 24em }
+  article { overflow: hidden; border-radius: 1rem; border: 1px solid var(--line); box-shadow: var(--sheet) }
+  .lots img { display: block; width: 100%; height: auto }
+  .lots::after {
+    content: '';
+    position: absolute;
+    left: 64%; top: 33%; translate: -50% -50%;
+    width: 4%; aspect-ratio: 1; border-radius: 50%;
+    background: var(--gold); border: 3px solid var(--ink); box-shadow: 0 0 0 3px white;
+  }
+  .example { padding: 1.5rem 7% }
+  .example h2 { font-size: 1.55rem; letter-spacing: -.03em }
+  .example .ticket { margin-bottom: .25rem }
+  .example dl div:last-child { border: none }
+  @media (scripting: none) { .guide a[href$="#callback"] { display: none } }
+  dl { margin: 1rem 0 0 }
+  dl div { display: grid; grid-template-columns: 37% 1fr; gap: .6rem; font-size: .99rem }
+  dd { text-align: left; text-wrap: pretty; font-weight: 600 }
+  .guide { grid-column: 1 / -1; grid-template-columns: 38% 55%; align-items: start; border-top: 1px solid var(--line); padding-top: clamp(2.5rem, 6vw, 6rem) }
+  .guide p { margin-bottom: 1.15rem }
+  @media (max-width: 52rem) {
+    .wrap { max-width: 34rem }
+    main, .guide { display: block }
+    h1 { font-size: clamp(2.9rem, 12vw, 4.6rem) }
+    .intro { margin: 1.15rem 0 1.4rem }
+    .actions { font-size: .9rem }
+    article { margin: 2.5rem 0 }
+    .guide h2 { margin-bottom: 1.2rem }
+    .guide p { font-size: 1.02rem }
+    dl div { font-size: .94rem }
+  }
+  @media (scripting: none) { .actions button { display: none } }
+}
+@page { margin: .45in }
+@media print {
+  :root { background: white; color: black; font-size: 10pt }
+  .wrap { width: 100% }
+  .bar { min-height: 0; margin-bottom: .12in }
+  .bar .pill, article, .intro, .actions, .hint, .guide { display: none }
+  h1 { font-size: 21pt }
+  .log { display: block }
+  .log p { margin: .1in 0 }
+  table { width: 100%; table-layout: fixed; border-collapse: collapse }
+  th, td { border: 1px solid #5b5b5b }
+  th { text-align: left; padding: .06in .1in; line-height: 1.25 }
+  td { height: 1.23in }
+}

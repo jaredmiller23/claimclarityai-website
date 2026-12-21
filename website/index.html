@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>JobClarity | Field Service Software for Contractors</title>
+  <meta name="description" content="Try JobClarity’s field service software demo. Hand off a roofing callback, request an HVAC parts quote or fit a septic pumping job into today’s route.">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="apple-touch-icon" href="assets/touch-icon.png">
+  <link rel="stylesheet" href="site.css">
+  <script src="shared.js" defer></script>
+  <script src="knock.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body id="top">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="roofing" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M5 9v11h14V9M10 20v-7h4v7M16 6V4h3v4"/></symbol>
+    <symbol id="hvac" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M10 10.5C5 5 8 2 13 2c6 0-.5 4.5 0 7.5M14 10.5c5-5.5 8-2 8 2.5 0 6-4.5-.5-7.5 0M14 13.5c5 5.5 2 8.5-3 8.5-6 0 .5-4.5 0-7.5M10 13.5C5 19 2 16 2 11c0-6 4.5.5 7.5 0"/></symbol>
+    <symbol id="septic" viewBox="0 0 24 24"><path d="M19 14c0 4-3 7-7 7s-7-3-7-7S9 6 12 2c3 4 7 8 7 12Z"/><path d="M5.5 13q3-2 6.5 0t6.5 0"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-6 10-8 12-2-2-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="call" viewBox="0 0 24 24"><path d="M7 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2c-3-1.5-5.5-4-7-7l2-2Z"/><path d="M21 3l-7 7m0-5v5h5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top">
+        <img class="raised" src="assets/jobclarity-raised.webp" width="836" height="300" alt="JobClarity">
+        <img class="flat" src="assets/jobclarity.svg" width="1390" height="316" alt="JobClarity">
+      </a>
+      <nav id="nav" aria-label="Main">
+        <a href="#how">How it works</a>
+        <details id="trades">
+          <summary>Trades <svg aria-hidden="true"><use href="#down"/></svg></summary>
+          <div class="trade-list">
+            <a href="roofing/index.html"><svg aria-hidden="true"><use href="#roofing"/></svg>Roofing <svg aria-hidden="true" class="diagonal"><use href="#arrow"/></svg></a>
+            <button data-trade="hvac"><svg aria-hidden="true"><use href="#hvac"/></svg>HVAC</button>
+            <button data-trade="septic"><svg aria-hidden="true"><use href="#septic"/></svg>Septic service</button>
+          </div>
+        </details>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="pill dark" data-demo>Try the demo <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button class="icon toggle" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <img class="scene" src="assets/roofing.webp" alt="" fetchpriority="high">
+      <div class="wrap cover">
+        <div class="pitch">
+          <h1 id="headline">Keep every<br>job moving.</h1>
+          <p>Field service software for contractors. Follow one roofing callback from the front porch to the office.</p>
+          <div class="actions">
+            <button class="pill gold" data-demo><span>Try a callback</span> <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <a class="jump" href="#how"><span>How it works</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <span class="sample">Fictional job · No signup needed</span>
+        </div>
+        <div class="selector" role="group" aria-label="Choose your trade">
+          <button data-trade="roofing" aria-pressed="true"><svg aria-hidden="true"><use href="#roofing"/></svg>Roofing</button>
+          <button data-trade="hvac" aria-pressed="false"><svg aria-hidden="true"><use href="#hvac"/></svg>HVAC</button>
+          <button data-trade="septic" aria-pressed="false"><svg aria-hidden="true"><use href="#septic"/></svg>Septic</button>
+        </div>
+        <button class="note" data-demo aria-describedby="hint">
+          <span class="note-head">
+            <span class="ticket note-tag"><span class="note-icon"><svg aria-hidden="true"><use href="#call"/></svg></span>
+              <span id="note-kind">Callback requested</span></span><span id="time">2:14 PM</span>
+          </span>
+          <span id="quote" aria-live="polite">“Call me tomorrow after lunch.”</span>
+          <span class="note-bottom"><svg aria-hidden="true"><use href="#pin"/></svg> <span id="address">42 Willow Lane</span>
+            <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+          </span>
+        </button>
+        <span hidden id="hint">Try this job in the demo</span>
+      </div>
+    </section>
+    <section class="wrap how" id="how" aria-labelledby="how-title">
+      <div class="story">
+        <h2 id="how-title">Who’s calling back?</h2>
+        <div class="steps" role="group" aria-label="How the job moves forward">
+          <button aria-pressed="true"><span>01</span><span><strong>Capture the details</strong><span class="explain"></span></span></button>
+          <button aria-pressed="false"><span>02</span><span><strong>Set the next step</strong><span class="explain"></span></span></button>
+          <button aria-pressed="false"><span>03</span><span><strong>See who owns it</strong><span class="explain"></span></span></button>
+        </div>
+        <div class="paths">
+          <button class="link" data-demo><span id="example">Try the roofing demo</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <a href="roofing/index.html#storm">Explore the storm map <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <article class="handoff" id="callback" aria-label="Try the roofing callback">
+        <div class="letterhead">
+          <span class="brand">
+            <img class="raised" src="assets/jobclarity-raised.webp" width="836" height="300" alt="JobClarity">
+            <img class="flat" src="assets/jobclarity.svg" width="1390" height="316" alt="JobClarity">
+          </span>
+          <span>Roofing demo</span>
+        </div>
+        <div class="visit">
+          <p class="location"><svg aria-hidden="true"><use href="#pin"/></svg> 42 Willow Lane</p>
+          <h3>“Call me tomorrow after lunch.”</h3>
+          <div id="portraits"></div>
+          <p id="handoff-status" role="status" aria-atomic="true"></p>
+          <div class="ticket-actions">
+            <button class="pill dark" id="advance">Reconnect Sam’s phone</button>
+            <button class="pill outline" id="alternate" hidden>Keep it with Sam</button>
+          </div>
+        </div>
+      </article>
+      <figure>
+        <div class="lots">
+          <img src="assets/roofing.svg" alt="Two homes share a driveway. Number 42 has a detached garage." id="drawing" width="600" height="300">
+          <span aria-hidden="true">40</span><span aria-hidden="true">42</span><span aria-hidden="true">Willow Lane</span>
+        </div>
+        <figcaption class="ticket" aria-live="polite" aria-atomic="true">
+          <span class="badge"><svg aria-hidden="true"><use href="#pin"/></svg></span>
+          <span><strong id="caption">42 Willow Lane</strong><span id="caption-info">Detached garage on the right</span></span>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+      <div>
+        <h2 id="faq-title">Common questions</h2>
+        <a class="link" id="plan" href="walkthrough.html">Plan my walkthrough <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div>
+        <details><summary>What is JobClarity?</summary>
+          <p>JobClarity is field service software for contractors. It connects what happens at a property with the work that follows, whether that’s a phone call, a part to price, or a return visit.</p></details>
+        <details><summary>What can I try in my trade?</summary>
+          <p>In the <a class="text-link" href="roofing/index.html">roofing canvassing demo</a>, pick a street on the hail map and follow a callback from the front door to the office.</p>
+          <p>For HVAC, help the office price a blower motor for the upstairs unit without mixing up the two systems. For septic service, check truck capacity and drive time before adding a pumping stop to the route.</p>
+          <div class="examples"><button data-demo="roofing">Roofing</button><button data-demo="hvac">HVAC</button><button data-demo="septic">Septic service</button></div>
+        </details>
+        <details><summary>What if I lose signal at a job?</summary>
+          <p>Try the roofing example. It shows a note waiting on your phone, then reaching the office once you reconnect. The connection change is simulated. Your device stays online.</p>
+        </details>
+        <details><summary>Does the demo send anything to a customer?</summary>
+          <p>No. The jobs and people are fictional. Nothing is sent, booked, or billed. You can replay the examples without signing up or entering any customer information.</p>
+        </details>
+        <details><summary>Can I use this version on a real job?</summary>
+          <p>This is a preview of JobClarity v2. It’s for trying the workflow with sample jobs only. Closing the demo clears your choices.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <img class="raised" src="assets/jobclarity-raised.webp" width="836" height="300" alt="JobClarity">
+        <img class="flat" src="assets/jobclarity.svg" width="1390" height="316" alt="JobClarity">
+      </a>
+      <span>© 2026 Clarity AI LLC</span>
+      <a href="#top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+  <dialog closedby="any" aria-labelledby="demo-title">
+    <div class="demo-bar">
+      <strong id="demo-name"></strong>
+      <button class="icon restart" aria-label="Start over"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+      <button class="icon dismiss" aria-label="Close demo"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="job"></div>
+    <p class="notice">Fictional job. No calls, texts, or bookings leave this demo.</p>
+  </dialog>
+</body>
+</html>

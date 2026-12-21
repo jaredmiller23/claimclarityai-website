@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Roofing Squares Calculator for House and Garage | JobClarity</title>
+  <meta name="description" content="Calculate roof area in square feet and roofing squares from length, span and pitch. Compare the house alone with a detached garage and print the breakdown.">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="apple-touch-icon" href="../assets/touch-icon.png">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="calculator.css">
+  <script src="gable.js" defer></script>
+  <script src="calculator.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../index.html">
+        <img class="raised" src="../assets/jobclarity-raised.webp" width="836" height="300" alt="JobClarity">
+        <img class="flat" src="../assets/jobclarity.svg" width="1390" height="316" alt="JobClarity">
+      </a>
+      <a class="pill dark" href="index.html">Roofing demo <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Roofing squares calculator</h1>
+    <p class="intro">Two roofers are about four squares apart on the same job. Did they both include the garage?</p>
+    <div class="calculator" hidden>
+      <form autocomplete="off" aria-label="Roof dimensions">
+        <p id="guide">Use horizontal dimensions including overhangs. Each roof needs one pitch across both sides.</p>
+        <fieldset>
+          <legend>House</legend>
+          <div class="inputs">
+            <label>Length <span><input name="length" type="number" inputmode="decimal" min="1" max="999" step="any" required value="48">ft</span></label>
+            <label>Full span <span><input name="span" type="number" inputmode="decimal" min="1" max="999" step="any" required value="30">ft</span></label>
+            <label>Pitch <span><input name="pitch" type="number" inputmode="decimal" min="0" max="24" step="any" required value="6">/12</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="garage">
+          <legend><label><input type="checkbox" id="include" checked> Include detached garage</label></legend>
+          <div class="inputs">
+            <label>Length <span><input name="garageLength" type="number" inputmode="decimal" min="1" max="999" step="any" required value="20">ft</span></label>
+            <label>Full span <span><input name="garageSpan" type="number" inputmode="decimal" min="1" max="999" step="any" required value="20">ft</span></label>
+            <label>Pitch <span><input name="garagePitch" type="number" inputmode="decimal" min="0" max="24" step="any" required value="4">/12</span></label>
+          </div>
+        </fieldset>
+        <button type="button" id="restore">Restore example</button>
+      </form>
+      <section class="estimate" aria-label="Roof area">
+        <div class="reading" role="status" aria-atomic="true">
+          <div><strong id="total"></strong> <span id="unit">squares</span></div>
+          <p id="area"></p>
+        </div>
+        <div id="sketches">
+          <div><svg aria-hidden="true" viewBox="0 0 280 170" id="house-view"></svg><span id="house-size"></span></div>
+          <div><svg aria-hidden="true" viewBox="0 0 280 170" id="garage-view"></svg><span id="garage-size"></span></div>
+        </div>
+        <p id="difference" class="ticket scope-ticket"></p>
+        <button class="pill dark" id="print">Print breakdown
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>
+        </button>
+      </section>
+    </div>
+    <noscript><p>Turn on JavaScript to change the dimensions. You can also use the formula and worked example below.</p></noscript>
+    <p class="limits">Area only, before waste. Use separate rectangular gable roofs. Verify dimensions and scope before ordering materials.</p>
+    <section class="explanation">
+      <h2>How many squares are on the roof?</h2>
+      <div>
+        <p><strong>One roofing square covers 100 square feet of roof surface.</strong> A steeper roof covers more surface over the same footprint. Work out each building separately when pitches differ.</p>
+        <p>Measure length parallel to the ridge and full span from eave to eave across the building. Both measurements include the roof overhangs. A 6/12 pitch rises 6 inches for every 12 inches of horizontal run.</p>
+        <p class="formula">Squares = length × span × √(1 + (rise ÷ 12)²) ÷ 100</p>
+        <p>The full span already includes both sides of a simple gable. Doubling the result would count the roof twice.</p>
+        <h3>Example with a detached garage</h3>
+        <table>
+          <thead><tr><th>Roof</th><th>Footprint</th><th>Pitch</th><th>Squares</th></tr></thead>
+          <tbody>
+            <tr><th>House</th><td>48 × 30 ft</td><td>6/12</td><td>16.10</td></tr>
+            <tr><th>Garage</th><td>20 × 20 ft</td><td>4/12</td><td>4.22</td></tr>
+          </tbody>
+          <tfoot><tr><th colspan="3">Both roofs · 2,032 sq ft</th><td>20.32</td></tr></tfoot>
+        </table>
+        <p>In this example, the difference is the entire garage. Before comparing prices, check that both proposals cover the same buildings and show any waste allowance separately.</p>
+        <p>For intersecting roofs, dormers or changes in pitch within a building, measure the individual roof planes. A single rectangle can miss or double-count part of the job.</p>
+        <a class="link" href="index.html#measure">Check the same garage in the roofing demo <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

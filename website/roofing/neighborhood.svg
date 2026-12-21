@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <g id="house">
+      <rect x="1" y="2" width="23" height="14" fill="#9da99b" opacity=".42"/>
+      <path d="M0 0h23v14H0z" fill="#f3f2e8" stroke="#a7afa5"/>
+      <path d="m0 0 5 7-5 7h23l-6-7 6-7Z" fill="#b9c3b9"/>
+    </g>
+    <pattern id="block" width="144" height="110" patternUnits="userSpaceOnUse">
+      <path d="M0 0h144v110H0z" fill="#e9ebdd"/>
+      <path d="M0 55h144M36 0v110M72 0v110M108 0v110" stroke="#c8d2c4"/>
+      <path d="M15 12v15M55 12v13M92 12v17M128 12v15M15 98V83M55 98V85M92 98V81M128 98V83" stroke="#fffdf5" stroke-width="5"/>
+      <path d="M0 0h144M0 110h144M0 0v110M144 0v110" stroke="#fffef5" stroke-width="16"/>
+      <use href="#house" x="12" y="25"/><use href="#house" x="43" y="20"/>
+      <use href="#house" x="78" y="29"/><use href="#house" x="106" y="25"/>
+      <use href="#house" x="11" y="68"/><use href="#house" x="40" y="74"/>
+      <use href="#house" x="76" y="70"/><use href="#house" x="109" y="67"/>
+      <g fill="#b4c9ab">
+        <circle cx="39" cy="46" r="8"/><circle cx="64" cy="44" r="5"/>
+        <circle cx="119" cy="52" r="6"/><circle cx="70" cy="63" r="9"/><circle cx="31" cy="94" r="4"/>
+      </g>
+    </pattern>
+    <path id="road" d="M-15 137Q167 121 227 278T469 386Q590 361 609 259T824 147M48 621Q231 461 225 279C215 140 337 106 448-20M565 618Q493 498 578 327"/>
+    <path id="creek" d="M-70 70C82 48 52-17 150 45S297 213 471 129 729 96 747 25 875 74 894 46"/>
+  </defs>
+  <rect width="800" height="600" fill="url(#block)" transform="rotate(-14 400 300) translate(-160 -120) scale(1.4)"/>
+  <use href="#creek" fill="none" stroke="#b8d5ac" stroke-width="70"/>
+  <use href="#creek" fill="none" stroke="#91c5cb" stroke-width="20"/>
+  <path d="M28 310q43-38 97-33l31 109-97 22ZM671 419l151-30v222l-76-5Z" fill="#bed5b0"/>
+  <use href="#road" fill="none" stroke="#c4c8b6" stroke-width="29"/>
+  <use href="#road" fill="none" stroke="#fffffa" stroke-width="24"/>
+  <use href="#road" fill="none" stroke="#d4d4ba" stroke-width="2"/>
+  <g font-size="17" font-family="Arial,sans-serif" font-weight="600" fill="#536858" stroke="#fff" stroke-width="4" paint-order="stroke">
+    <text transform="translate(14 141) rotate(2)">River Rd</text>
+    <text transform="translate(258 361) rotate(25)">Valley Pike</text>
+    <text transform="translate(648 190) rotate(-15)">Ridge Rd</text>
+    <text transform="translate(60 539) rotate(-42)">Cove St</text>
+  </g>
+</svg>
