@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
   <title>Roofing Canvassing Software Demo | JobClarity</title>
   <meta name="description" content="Try JobClarity’s roofing canvassing demo. Pick a street on a sample hail map, log a door knock and see who calls back to schedule a roof inspection.">
   <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
@@ -13,6 +14,7 @@
   <script src="../shared.js" defer></script>
   <script src="../knock.js" defer></script>
   <script src="gable.js" defer></script>
+  <script src="request-note.js" defer></script>
   <script src="roofing.js" defer></script>
 </head>
 <body id="top">
@@ -158,26 +160,29 @@
     <section class="wrap pair" id="walkthrough" aria-labelledby="walk-title">
       <div class="instructions">
         <h2 id="walk-title">Walk us through your day.</h2>
-        <p>Try a sample request for your roofing crew. If you already have a conversation going, you can copy a short note instead.</p>
+        <p>Tell us how your crew works. Start a walkthrough request from scratch or bring a short note with you. You’ll review it before sending.</p>
         <a class="link" href="../walkthrough.html?trade=roofing">Plan my walkthrough <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div class="request">
         <label for="crew">Who runs the jobs?</label>
         <select id="crew">
-          <option>I run my own jobs</option>
-          <option value="We have field reps and office staff" selected>Field reps and office staff</option>
-          <option>We run several crews</option>
+          <option value="solo">I run my own jobs</option>
+          <option value="office" selected>Field reps and office staff</option>
+          <option value="crews">We run several crews</option>
         </select>
         <label for="topic">What would you like to see?</label>
         <select id="topic">
-          <option value="how a callback gets from the door to the right person">Keeping track of callbacks</option>
-          <option value="how to choose a street after a storm and log the right house">Storm canvassing</option>
-          <option value="how to check which roofs belong in an estimate">Checking roof estimates</option>
+          <option value="callback">Keeping track of callbacks</option>
+          <option value="storm">Storm canvassing</option>
+          <option value="estimate">Checking roof estimates</option>
         </select>
         <label for="draft">Your request <span class="ticket" id="draft-status">Draft only</span></label>
         <textarea readonly id="draft" rows="4"></textarea>
-        <button class="pill dark" id="copy-request">Copy my request <svg aria-hidden="true"><use href="#copy"/></svg></button>
-        <p class="fine" role="status" id="copy-status">Copy this into a conversation with the team. Nothing is sent here.</p>
+        <div class="request-actions">
+          <a class="pill dark" id="use-note" href="../walkthrough.html?trade=roofing">Use this note <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button class="link" id="copy-request">Copy my request <svg aria-hidden="true"><use href="#copy"/></svg></button>
+        </div>
+        <p class="fine" role="status" id="copy-status">Add your email on the next page or copy this note into an existing conversation.</p>
       </div>
     </section>
     <section class="wrap faq" id="faq" aria-labelledby="faq-title">
@@ -192,7 +197,7 @@
         <details><summary>Can I order from these measurements?</summary>
           <p>No. This example uses invented dimensions and two simple gables. It doesn’t measure an address or account for waste, flashing, or any additional roof sections.</p></details>
         <details><summary>Is anything in the demo live?</summary>
-          <p>No. This demo simulates the storm, loss of signal, ARIA’s suggestion, office handoff and phone call. Closing the demo clears the visit. It can’t contact a homeowner, book a real appointment or send your walkthrough request.</p></details>
+          <p>The demo uses fictional jobs. It can’t contact a homeowner or book an appointment. The separate walkthrough form sends your request to JobClarity when you press “Send my request.”</p></details>
       </div>
     </section>
   </main>

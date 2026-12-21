@@ -143,6 +143,8 @@ h1 { font-size: clamp(4rem, 6.2vw, 6.65rem); line-height: 1.02; letter-spacing: 
 .request textarea { font: inherit; color: inherit; width: 100%; display: block; padding: .9rem 1.1rem; margin: .5rem 0 1.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: .65rem; resize: vertical }
 .request .fine { margin-top: 1rem; max-width: none }
 .request .pill { min-height: 3.1rem; font-size: 1rem }
+.request-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.6rem }
+.request-actions .link { font-size: 1rem; gap: .45rem }
 
 @media (max-width: 66rem) {
   .pair { grid-template-columns: 41% 54% }
@@ -184,7 +186,7 @@ h1 { font-size: clamp(4rem, 6.2vw, 6.65rem); line-height: 1.02; letter-spacing: 
   .timeline button { width: 2.5rem; height: 2.5rem }
   .request { padding: 1.3rem }
   .request textarea { min-height: 9.8rem }
-  .request select { padding: .8rem .4rem }
+  .request select { padding-left: .6rem }
   .pair { gap: 1.5rem }
   .storm { gap: 1rem }
   .storm .instructions p:not(.fine) { margin: 0 }

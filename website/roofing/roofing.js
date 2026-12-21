@@ -96,13 +96,15 @@ function scope(includeGarage) {
 all('[data-garage]').forEach(button => button.onclick = () => scope(button.dataset.garage === 'yes'))
 scope(false)
 
-// A draft is useful before there is an approved inbox. Never collect or post it.
+// Only the two preset choices travel in the fragment. The note stays editable on the next page.
 const draft = find('#draft')
 const copyStatus = find('#copy-status')
 const initialStatus = copyStatus.textContent
 function prepareRequest() {
-  draft.value = 'Hi JobClarity, I’d like a roofing walkthrough. ' + find('#crew').value +
-    '. Could you show me ' + find('#topic').value + '?'
+  const crew = find('#crew').value
+  const topic = find('#topic').value
+  draft.value = roofingNote(crew, topic)
+  find('#use-note').hash = new URLSearchParams({crew, topic})
   copyStatus.textContent = initialStatus
   find('#draft-status').textContent = 'Draft only'
 }
