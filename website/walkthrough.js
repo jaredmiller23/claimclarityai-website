@@ -1,93 +1,92 @@
-// A single fictional request. No transport, browser storage or outbound reply.
 const find = id => document.getElementById(id)
 const form = document.querySelector('form')
+const fields = find('fields')
 const trade = find('trade')
+const email = find('email')
 const issue = find('issue')
-let usingExample = false
+const reference = find('reference')
 const examples = {
-  roofing: ['We lose track of who promised to call after a door knock.', 'a roofing job'],
-  hvac: ['We have to call the tech back to find out which unit needs the part.', 'an HVAC service call'],
-  septic: ['We call every driver to find room for one more pump-out.', 'a septic route'],
-  other: ['We spend the morning chasing updates from the field.', 'a job']
+  roofing: 'We lose track of who promised to call after a door knock.',
+  hvac: 'Which unit needs the part? We often have to call the tech back.',
+  septic: 'We call every driver to find room for one more pump-out.',
+  other: 'We spend the morning chasing updates from the field.'
 }
+
+// Netlify injects form-name when it registers the form. Local and preview copies stay read-only.
+const live = location.origin === 'https://claimclarityai.com'
+const registered = form.elements.namedItem('form-name')?.value === 'jobclarity-walkthrough'
+const canSend = live && registered
+const requested = new URLSearchParams(location.search).get('trade')
+if (Object.hasOwn(examples, requested)) trade.value = requested
+const choices = new URLSearchParams(location.hash.slice(1))
+const note = trade.value === 'roofing' ? roofingNote(choices.get('crew'), choices.get('topic')) : ''
+issue.value = note
+
 function showTrade() {
   const key = trade.value || 'roofing'
-  const photo = 'assets/' + (key === 'other' ? 'office' : key) + '.webp'
-  if (find('scene').getAttribute('src') !== photo) find('scene').src = photo
-  issue.placeholder = trade.value ? examples[key][0] : 'Where does a job get stuck?'
-  find('draft-label').textContent = trade.value ? trade.selectedOptions[0].textContent + ' draft' : 'Sample draft'
-  if (usingExample) issue.value = trade.value ? examples[key][0] : ''
+  find('scene').src = 'assets/' + (key === 'other' ? 'office' : key) + '.webp'
+  issue.placeholder = trade.value ? examples[key] : 'Where does a job get stuck?'
+  find('draft-label').textContent = trade.value ? trade.selectedOptions[0].textContent + ' walkthrough' : 'Walkthrough request'
+  if (trade.value !== 'roofing' && note && issue.value === note) issue.value = ''
 }
-trade.onchange = showTrade
-issue.oninput = () => { usingExample = false }
+trade.addEventListener('change', showTrade)
+email.addEventListener('input', () => email.setCustomValidity(''))
 
-find('sample').onclick = () => {
-  if (!trade.value) trade.value = 'roofing'
-  usingExample = true
-  showTrade()
-  find('person').value = 'Jordan Ellis'
-  find('email').value = 'jordan@example.com'
-  issue.focus()
+function pending(sending) {
+  fields.disabled = sending || !canSend
+  form.setAttribute('aria-busy', String(sending))
+  find('send-label').textContent = sending ? 'Sending…' : 'Send my request'
 }
 
-function assignReply(taken) {
-  const ticket = find('next')
-  ticket.classList.toggle('claimed', taken)
-  ticket.querySelector('strong').textContent = taken ? 'Maya owns it' : 'Unassigned'
-  ticket.querySelector('small').textContent = taken ? 'Review the reply' : 'Needs a reply'
-  find('take').hidden = taken
-}
-
-function clearSample() {
-  form.reset()
-  usingExample = false
-  find('receipt').hidden = true
-  document.querySelector('details').open = false
-  for (const id of ['first', 'contact', 'address', 'note', 'reply', 'error']) find(id).textContent = ''
-  assignReply(false)
-  form.hidden = false
-}
-
-function start() {
-  clearSample()
-  const requested = new URLSearchParams(location.search).get('trade')
-  if (Object.hasOwn(examples, requested)) trade.value = requested
-  showTrade()
-}
-
-form.onsubmit = event => {
+form.addEventListener('submit', async event => {
   event.preventDefault()
-  if (form.hidden) return
-  if (find('unavailable').checked) {
-    find('unavailable').checked = false
-    find('error').textContent = 'The sample inbox is unavailable. Your details are still here. Try again with the same button.'
+  if (!canSend || fields.disabled || form.hidden || form.elements.namedItem('bot-field').value) return
+  if (/@example\.(com|net|org)$/i.test(email.value)) {
+    email.setCustomValidity('Use an email where our team can reach you.')
+    email.reportValidity()
     return
   }
-
+  // Preserve a reference on retries so the team can recognize a repeated request.
+  if (!reference.value) reference.value = 'JC-' + crypto.randomUUID().slice(0, 8).toUpperCase()
+  const body = new URLSearchParams(new FormData(form))
+  body.set('name', find('person').value.trim())
+  body.set('message', issue.value.trim())
   find('error').textContent = ''
-  const name = find('person').value.trim()
-  const first = name.split(/\s+/)[0]
-  const detail = issue.value.trim()
-  const job = examples[trade.value][1]
-  find('first').textContent = first
-  find('contact').textContent = name + ' · ' + trade.selectedOptions[0].textContent
-  find('address').textContent = find('email').value
-  find('note').textContent = detail || 'No frustration specified.'
-  find('reply').textContent = 'Hi ' + first + ', thanks for reaching out. ' +
-    (detail ? 'Could you walk me through the last time that happened on ' + job + '?'
-           : 'What part of ' + job + ' should we look at together?')
+  pending(true)
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 15000)
+  try {
+    const response = await fetch('/', {
+      method: 'POST', body, signal: controller.signal, mode: 'same-origin',
+      credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+    })
+    if (!response.ok) throw new Error('Request not confirmed')
+  } catch {
+    pending(false)
+    find('error').textContent = 'We couldn’t confirm your request. Your details are still here. Check your connection and try again.'
+    return
+  } finally {
+    clearTimeout(timeout)
+  }
+
+  find('receipt-trade').textContent = find('draft-label').textContent
+  find('receipt-id').textContent = 'Reference ' + reference.value
   form.hidden = true
+  form.reset()
+  reference.value = ''
+  form.removeAttribute('aria-busy')
   find('receipt').hidden = false
   find('result').focus()
+})
+
+showTrade()
+if (canSend) {
+  find('availability').hidden = true
+} else {
+  find('availability').textContent = live
+    ? 'Walkthrough requests are temporarily unavailable. Please try again later.'
+    : 'Preview only. This copy can’t send requests.'
 }
-find('take').onclick = () => {
-  assignReply(true)
-  find('clear').focus({preventScroll: true})
-}
-find('clear').onclick = () => {
-  start()
-  find('person').focus()
-}
-window.addEventListener('pagehide', clearSample)
-window.addEventListener('pageshow', event => { if (event.persisted) start() })
-start()
+pending(false)
+form.hidden = false

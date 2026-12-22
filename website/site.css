@@ -295,6 +295,19 @@ blockquote { padding: .9rem 1.1rem; background: var(--sage); box-shadow: var(--w
 select, textarea, input:not([type=number],[type=range],[type=checkbox]) { box-shadow: var(--well) }
 label { display: block; font-weight: 600; margin-top: 1.4rem }
 select { font: inherit; width: 100%; padding: .8rem; color: var(--ink); background: white; border-radius: .65rem; border: 1px solid #a7b2ab; margin: .45rem 0 }
+/* WebKit's system popup ignores minimum height. Keep the native picker and size its face. */
+@media (forced-colors: none) {
+  .request select, #fields select {
+    appearance: none;
+    min-height: 3.125rem;
+    padding-right: 2.15rem;
+    background-image: linear-gradient(45deg, transparent 50%, var(--pine) 50%),
+                      linear-gradient(135deg, var(--pine) 50%, transparent 50%);
+    background-size: .38rem .38rem;
+    background-position: right 1.18rem center, right .8rem center;
+    background-repeat: no-repeat;
+  }
+}
 .small { font-size: .92rem }
 dl { margin: .9rem 0 }
 dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .72rem 0; border-bottom: 1px solid var(--line) }

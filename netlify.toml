@@ -7,4 +7,5 @@
   for = "/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
-    Content-Security-Policy = "connect-src 'none'; form-action 'none'"
+    Content-Security-Policy = "connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    Referrer-Policy = "no-referrer"
